@@ -72,8 +72,6 @@ public class Employee {
 
     }
 
-    /*Constructor para convertir de entity a domain
-     * */
     public Employee(UUID id,
                     String firstName,
                     String secondName,
@@ -84,7 +82,10 @@ public class Employee {
                     LocalDate birthDate,
                     String jobPosition,
                     LocalDateTime createdAt,
-                    EmployeeStatus status) {
+                    EmployeeStatus status,
+                    String employeeNumber,
+                    String email,
+                    BigDecimal salary) {
         this.id = id;
         this.firstName = firstName;
         this.secondName = secondName;
@@ -95,7 +96,10 @@ public class Employee {
         this.birthDate = birthDate;
         this.jobPosition = jobPosition;
         this.hireDate = createdAt;
-        // this.status = status;
+        this.status = status;
+        this.employeeNumber = employeeNumber;
+        this.email = email;
+        this.salary = salary;
 
     }
 

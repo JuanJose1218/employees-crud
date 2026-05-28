@@ -23,7 +23,9 @@ public class EmployeeEntityToDomain implements Function<EmployeeEntity, Employee
                 employeeEntity.getBirthDate(),
                 employeeEntity.getJobPosition(),
                 employeeEntity.getHireDate(),
-                EmployeeStatus.valueOf(employeeEntity.getStatus())
-        );
+                EmployeeStatus.valueOf(employeeEntity.getStatus()),
+                employeeEntity.getEmployeeNumber(), employeeEntity.getEmail(),
+                employeeEntity.getSalary());
+
     }
 }

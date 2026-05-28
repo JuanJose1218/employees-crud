@@ -21,23 +21,66 @@ public class GetEmployeesService implements GetEmployeesUseCase {
     public List<GetEmployeesResponse> getAllEmployees() {
         return employeeRepository.getAll()
                 .stream()
-                .map(GetEmployeesResponse::new)
+                .map(employee ->
+                        new GetEmployeesResponse(employee.getId(),
+                                employee.getFirstName(),
+                                employee.getSecondName(),
+                                employee.getLastName(),
+                                employee.getSecondLastName(),
+                                employee.getAge(),
+                                employee.getGender(),
+                                employee.getBirthDate(),
+                                employee.getJobPosition(),
+                                employee.getHireDate(),
+                                employee.getStatus(),
+                                employee.getEmployeeNumber(),
+                                employee.getEmail(),
+                                employee.getSalary()))
                 .toList();
 
     }
 
     @Override
     public GetEmployeesResponse getEmployeeById(UUID id) {
-        var employee = employeeRepository.getById(id).orElseThrow(() -> new EntityNotFoundException("Employee with ID " + id + " not found"));
+        var employee = employeeRepository
+                .getById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Employee with ID " + id + " not found"));
 
-        return new GetEmployeesResponse(employee);
+        return new GetEmployeesResponse(employee.getId(),
+                employee.getFirstName(),
+                employee.getSecondName(),
+                employee.getLastName(),
+                employee.getSecondLastName(),
+                employee.getAge(),
+                employee.getGender(),
+                employee.getBirthDate(),
+                employee.getJobPosition(),
+                employee.getHireDate(),
+                employee.getStatus(),
+                employee.getEmployeeNumber(),
+                employee.getEmail(),
+                employee.getSalary());
     }
 
     @Override
     public List<GetEmployeesResponse> getEmployeesByName(String name) {
         return employeeRepository.getByName(name)
                 .stream()
-                .map(GetEmployeesResponse::new)
+                .map(employee ->
+                        new GetEmployeesResponse(employee.getId(),
+                                employee.getFirstName(),
+                                employee.getSecondName(),
+                                employee.getLastName(),
+                                employee.getSecondLastName(),
+                                employee.getAge(),
+                                employee.getGender(),
+                                employee.getBirthDate(),
+                                employee.getJobPosition(),
+                                employee.getHireDate(),
+                                employee.getStatus(),
+                                employee.getEmployeeNumber(),
+                                employee.getEmail(),
+                                employee.getSalary()))
                 .toList();
     }
 }

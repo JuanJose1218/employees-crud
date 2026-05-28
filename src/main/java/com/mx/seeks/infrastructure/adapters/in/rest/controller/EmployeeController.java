@@ -57,6 +57,28 @@ public class EmployeeController {
 
     }
 
+
+    @GET
+    @Path("{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Operation(summary = "Obtener empleado por ID", description = "Busca un empleado en el sistema usando su identificador único.")
+    @APIResponse(responseCode = "200", description = "Empleado encontrado con éxito")
+    @APIResponse(responseCode = "404", description = "El ID proporcionado no pertenece a ningún empleado")
+    public Response getEmployeeById(
+            @Parameter(
+                    description = "El identificador único del empleado en la base de datos",
+                    required = true,
+                    example = "1045"
+            )
+            @PathParam("id") UUID id) {
+        return Response.ok()
+                .entity(getEmployeesUseCase.getEmployeeById(id))
+                .build();
+
+    }
+
+
+
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     @Path("/search")
@@ -77,24 +99,7 @@ public class EmployeeController {
     }
 
 
-    @GET
-    @Path("{id}")
-    @Produces(MediaType.APPLICATION_JSON)
-    @Operation(summary = "Obtener empleado por ID", description = "Busca un empleado en el sistema usando su identificador único.")
-    @APIResponse(responseCode = "200", description = "Empleado encontrado con éxito")
-    @APIResponse(responseCode = "404", description = "El ID proporcionado no pertenece a ningún empleado")
-    public Response getEmployeeById(
-            @Parameter(
-                    description = "El identificador único del empleado en la base de datos",
-                    required = true,
-                    example = "1045"
-            )
-            @PathParam("id") UUID id) {
-        return Response.ok()
-                .entity(getEmployeesUseCase.getEmployeeById(id))
-                .build();
 
-    }
 
 
     @DELETE
