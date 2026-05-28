@@ -1,7 +1,6 @@
 package com.mx.seeks.application.port.in;
 
 
-import com.mx.seeks.domain.Employee;
 import com.mx.seeks.domain.EmployeeStatus;
 
 import java.math.BigDecimal;

@@ -3,7 +3,6 @@ package com.mx.seeks.application.service;
 import com.mx.seeks.application.port.command.CreateEmployeeCommand;
 import com.mx.seeks.application.port.out.EmployeeRepository;
 import com.mx.seeks.domain.exceptions.BusinessRuleException;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,7 +11,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

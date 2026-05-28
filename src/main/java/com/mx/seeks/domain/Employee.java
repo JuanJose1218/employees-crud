@@ -35,6 +35,7 @@ public class Employee {
     private EmployeeStatus status;
     private String email;
     private BigDecimal salary;
+    private LocalDateTime updateAt;
 
     /*Constructor para craacion de empleado
      * */
@@ -52,9 +53,7 @@ public class Employee {
         if (age < MINIMUM_AGE) {
             throw new BusinessRuleException("The employee contains invalid data.");
         }
-        if (salary.equals(BigDecimal.ZERO)) {
-            throw new BusinessRuleException("salary must be greater than 0");
-        }
+        validateSalary(salary);
         this.salary = salary;
         this.age = age;
         this.email = email;
@@ -105,41 +104,30 @@ public class Employee {
 
 
     public void updateInformation(UUID id,
-                                  String firstName,
-                                  String secondName,
-                                  String lastName,
-                                  String secondLastName,
-                                  String gender,
-                                  LocalDate birthDate,
                                   String jobPosition,
-                                  EmployeeStatus isActive) {
-        if (firstName == null && secondName == null && lastName == null && secondLastName == null && gender == null && birthDate == null && jobPosition == null && isActive == null) {
+                                  String email,
+                                  BigDecimal salary) {
+        if (jobPosition == null && email == null && salary == null) {
             throw new BusinessRuleException("Employee cannot be null");
 
         }
-        validateAge(birthDate);
+        validateSalary(salary);
         this.id = id;
-        if (StringUtils.isNotBlank(firstName)) {
-            this.firstName = firstName;
-        }
-        if (StringUtils.isNotBlank(secondName)) {
-            this.secondName = secondName;
-        }
-        if (StringUtils.isNotBlank(lastName)) {
-            this.lastName = lastName;
-        }
-        if (StringUtils.isNotBlank(secondLastName)) {
-            this.secondLastName = secondLastName;
-        }
-        if (StringUtils.isNotBlank(gender)) {
-            this.gender = gender;
-        }
-
+        this.salary = salary;
         if (StringUtils.isNotBlank(jobPosition)) {
             this.jobPosition = jobPosition;
         }
-        if (isActive != null) {
-            // this.status = isActive;
+        if (StringUtils.isNotBlank(email)) {
+            this.email = email;
+        }
+        this.updateAt = LocalDateTime.now();
+
+
+    }
+
+    public static void validateSalary(BigDecimal salary) {
+        if (salary == null || salary.equals(BigDecimal.ZERO)) {
+            throw new BusinessRuleException("salary must be greater than 0");
         }
 
     }
@@ -151,16 +139,15 @@ public class Employee {
         return period.getYears();
     }
 
-    public void validateAge(LocalDate birthDate) {
-
-        if (birthDate != null) {
-            var age = calculateAge(birthDate);
-            if (age < MINIMUM_AGE) {
-                throw new BusinessRuleException("The employee age is invalid.");
-            } else {
-                this.age = age;
-            }
-        }
+    public void inactive() {
+        this.status = EmployeeStatus.INACTIVE;
+        this.updateAt = LocalDateTime.now();
     }
+
+    public void active() {
+        this.status = EmployeeStatus.ACTIVE;
+        this.updateAt = LocalDateTime.now();
+    }
+
 
 }

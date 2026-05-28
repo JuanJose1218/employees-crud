@@ -78,7 +78,6 @@ public class EmployeeController {
     }
 
 
-
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     @Path("/search")
@@ -99,7 +98,30 @@ public class EmployeeController {
     }
 
 
+    @PUT
+    @Produces(MediaType.APPLICATION_JSON)
+    @Path("{id}")
+    @Operation(summary = "Actualiza empleado por ID", description = "Actualiza datos de  un empleado en el sistema usando su identificador único.")
+    @APIResponse(responseCode = "204", description = "Empleado actualizado con éxito")
+    @APIResponse(responseCode = "404", description = "El ID proporcionado no pertenece a ningún empleado")
+    public Response updateEmployee(@PathParam("id") UUID id, UpdateEmployeeRequest updateEmployeeRequest) {
+        var updateEmployeeCommand = updateEmployeeRequestToCommand.apply(updateEmployeeRequest);
+        updateEmployeeUseCase.updateById(id, updateEmployeeCommand);
+        return Response.noContent()
+                .build();
+    }
 
+    @PATCH
+    @Produces(MediaType.APPLICATION_JSON)
+    @Path("{id}")
+    @Operation(summary = "Activa un empleado por ID", description = "Realiza la activacion de  un empleado en el sistema usando su identificador único.")
+    @APIResponse(responseCode = "204", description = "Empleado actualizado con éxito")
+    @APIResponse(responseCode = "404", description = "El ID proporcionado no pertenece a ningún empleado")
+    public Response activeEmployee(@PathParam("id") UUID id) {
+        updateEmployeeUseCase.activeEmployee(id);
+        return Response.noContent()
+                .build();
+    }
 
 
     @DELETE
@@ -120,17 +142,5 @@ public class EmployeeController {
                 .build();
     }
 
-    @PUT
-    @Produces(MediaType.APPLICATION_JSON)
-    @Path("{id}")
-    @Operation(summary = "Actualiza empleado por ID", description = "Actualiza datos de  un empleado en el sistema usando su identificador único.")
-    @APIResponse(responseCode = "204", description = "Empleado actualizado con éxito")
-    @APIResponse(responseCode = "404", description = "El ID proporcionado no pertenece a ningún empleado")
-    public Response updateEmployee(@PathParam("id") UUID id, UpdateEmployeeRequest updateEmployeeRequest) {
-        var updateEmployeeCommand = updateEmployeeRequestToCommand.apply(updateEmployeeRequest);
-        updateEmployeeUseCase.updateById(id, updateEmployeeCommand);
-        return Response.noContent()
-                .build();
-    }
 
 }

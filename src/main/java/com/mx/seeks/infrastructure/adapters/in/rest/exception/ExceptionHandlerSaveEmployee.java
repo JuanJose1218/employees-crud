@@ -1,6 +1,5 @@
 package com.mx.seeks.infrastructure.adapters.in.rest.exception;
 
-import com.mx.seeks.domain.exceptions.BusinessRuleException;
 import com.mx.seeks.infrastructure.adapters.in.rest.dto.ErrorResponse;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;

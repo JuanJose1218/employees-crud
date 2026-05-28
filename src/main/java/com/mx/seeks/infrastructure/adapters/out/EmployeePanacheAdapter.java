@@ -58,7 +58,7 @@ public class EmployeePanacheAdapter implements EmployeeRepository {
 
     @Override
     public List<Employee> getAll() {
-        return employeePanacheRepository.findAll()
+        return employeePanacheRepository.find("status", "ACTIVE")
                 .stream().map(employeeEntityToDomain).toList();
 
     }
@@ -72,8 +72,9 @@ public class EmployeePanacheAdapter implements EmployeeRepository {
 
     @Override
     @Transactional
-    public void deleteById(UUID id) {
-        employeePanacheRepository.deleteById(id);
+    public void deleteById(Employee employee) {
+        var entity = employeeDomainToEntity.apply(employee);
+        employeePanacheRepository.getEntityManager().merge(entity);
 
 
     }
@@ -86,7 +87,7 @@ public class EmployeePanacheAdapter implements EmployeeRepository {
 
     @Override
     @Transactional
-    public void updateById(Employee employee) {
+    public void update(Employee employee) {
         var entity = employeeDomainToEntity.apply(employee);
         employeePanacheRepository.getEntityManager().merge(entity);
 

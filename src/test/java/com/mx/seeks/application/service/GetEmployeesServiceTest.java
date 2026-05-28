@@ -123,19 +123,19 @@ public class GetEmployeesServiceTest {
 
 
     }
-/*
+
     @Test
     void shouldReturnEmployeesListByNameWhenEmployeesExists() {
         var name = "Juan";
+        var employeeId = UUID.randomUUID();
         var mockEmployees = List.of(
                 new Employee(
-                        1L, "Juan", "Carlos", "Pérez", "Gómez",
+                        employeeId, "Juan", "Carlos", "Pérez", "Gómez",
                         30, "M", LocalDate.of(1996, 5, 20),
-                        "Java Developer", LocalDateTime.now(), true),
-                new Employee(
-                        2L, "Juan", "Pablo", "Sanchez", "Lopez",
-                        35, "M", LocalDate.of(1991, 3, 25),
-                        "QA", LocalDateTime.now(), true)
+                        "Java Developer", LocalDateTime.now(), EmployeeStatus.ACTIVE, "001",
+                        "test@test.com", BigDecimal.TEN
+                )
+
 
         );
 
@@ -145,7 +145,7 @@ public class GetEmployeesServiceTest {
         var resultName = result.stream().findFirst().map(Employee::getFirstName).orElse("");
 
         assertNotNull(result, "La respuesta no debería ser nula");
-        assertEquals(2, result.size(), "La respuesta debe tener 2 elimentos");
+        assertEquals(1, result.size(), "La respuesta debe tener 1 elemento");
         assertEquals("Juan", resultName);
         assertNotEquals("Pedro", resultName);
         assertFalse(result.isEmpty());
@@ -174,5 +174,5 @@ public class GetEmployeesServiceTest {
         verify(employeeRepository, times(1)).getByName(name);
 
 
-    }*/
+    }
 }

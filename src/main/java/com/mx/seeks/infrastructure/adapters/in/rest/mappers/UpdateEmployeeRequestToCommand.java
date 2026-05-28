@@ -13,14 +13,9 @@ public class UpdateEmployeeRequestToCommand implements Function<UpdateEmployeeRe
     @Override
     public UpdateEmployeeCommand apply(UpdateEmployeeRequest updateEmployeeRequest) {
         return new UpdateEmployeeCommand(
-                updateEmployeeRequest.getFirstName(),
-                updateEmployeeRequest.getSecondName(),
-                updateEmployeeRequest.getLastName(),
-                updateEmployeeRequest.getSecondLastName(),
-                updateEmployeeRequest.getGender(),
-                updateEmployeeRequest.getBirthDate(),
                 updateEmployeeRequest.getJobPosition(),
-                updateEmployeeRequest.getIsActive()
+                updateEmployeeRequest.getEmail(),
+                updateEmployeeRequest.getSalary()
         );
     }
 }

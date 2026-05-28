@@ -17,9 +17,9 @@ public class DeleteEmployeeService implements DeleteEmployeesUseCase {
 
     @Override
     public void deleteById(UUID id) {
-        employeeRepository.getById(id).orElseThrow(() -> new EntityNotFoundException("Employee with ID " + id + " not found"));
-
-        employeeRepository.deleteById(id);
+       var employee =  employeeRepository.getById(id).orElseThrow(() -> new EntityNotFoundException("Employee with ID " + id + " not found"));
+        employee.inactive();
+        employeeRepository.deleteById(employee);
 
     }
 }

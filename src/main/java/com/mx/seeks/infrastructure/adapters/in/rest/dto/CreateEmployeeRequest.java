@@ -39,7 +39,9 @@ public class CreateEmployeeRequest {
     private String jobPosition;
     @Email
     @NotBlank(message = "email was not empty")
+    @Schema(description = "email del empleado", example = "test@test.com", required = true)
     private String email;
     @NotNull(message = "salary was not empty")
+    @Schema(description = "Salario del empleado", example = "10000", required = true)
     private BigDecimal salary;
 }

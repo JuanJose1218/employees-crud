@@ -1,7 +1,6 @@
 package com.mx.seeks.infrastructure.adapters.out;
 
 
-import com.mx.seeks.domain.EmployeeStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -55,7 +54,10 @@ public class EmployeeEntity {
     private String employeeNumber;
     @Column(name = "hire_date")
     private LocalDateTime hireDate;
+    @Column(name = "update_at")
+    private LocalDateTime updateAt;
 
+    /*creacion*/
     public EmployeeEntity(String firstName,
                           String secondName,
                           String lastName,

@@ -21,17 +21,19 @@ public class UpdateEmployeeService implements UpdateEmployeeUseCase {
 
         employee.updateInformation(
                 id,
-                updateEmployeeRequest.firstName(),
-                updateEmployeeRequest.secondName(),
-                updateEmployeeRequest.lastName(),
-                updateEmployeeRequest.secondLastName(),
-                updateEmployeeRequest.gender(),
-                updateEmployeeRequest.birthDate(),
                 updateEmployeeRequest.jobPosition(),
-                updateEmployeeRequest.isActive()
+                updateEmployeeRequest.email(),
+                updateEmployeeRequest.salary()
         );
-        employeeRepository.updateById(employee);
+        employeeRepository.update(employee);
 
 
+    }
+
+    @Override
+    public void activeEmployee(UUID id) {
+        var employee =  employeeRepository.getById(id).orElseThrow(() -> new EntityNotFoundException("Employee with ID " + id + " not found"));
+        employee.active();
+        employeeRepository.update(employee);
     }
 }

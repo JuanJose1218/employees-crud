@@ -15,9 +15,9 @@ public interface EmployeeRepository {
 
     Optional<Employee> getById(UUID id);
 
-    void deleteById(UUID id);
+    void deleteById(Employee employee);
 
     List<Employee> getByName(String name);
 
-    void updateById(Employee employee);
+    void update(Employee employee);
 }
